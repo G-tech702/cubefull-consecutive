@@ -1,4 +1,4 @@
-# Consecutive 3-full integers: a verified search to 10^19
+# Consecutive 3-full integers: a verified search to 10^22
 
 **Status: computational note. Not a proof. Not a claim of a record.**
 
@@ -11,7 +11,8 @@ problem B16 in Guy's *Unsolved Problems in Number Theory*.
 
 ## Result
 
-No two consecutive 3-full integers exist below `10^19`.
+No two consecutive 3-full integers exist below `10^22`.
+In fact no two 3-full integers below `10^22` differ by 1 or by 2: the smallest possible gap is 3.
 
 | `N` | number of 3-full integers `<= N` |
 |---|---:|
@@ -21,8 +22,9 @@ No two consecutive 3-full integers exist below `10^19`.
 | `10^15` | 434,572 |
 | `10^18` | 4,480,253 |
 | `10^19` | 9,718,457 |
+| `10^22` | 98,566,055 |
 
-Gap statistics over the same range:
+Gap statistics up to `10^19`:
 
 - consecutive pairs (gap 1): **0**
 - gaps `<= 6`: exactly two pairs
@@ -57,23 +59,24 @@ enumeration side is `n = 1`, which has no prime factors and is 3-full vacuously.
 
 ## What this does *not* show
 
-- It does not answer Erdős #366. It only rules out solutions below `10^19`.
+- It does not answer Erdős #366. It only rules out solutions below `10^22`.
 - Novelty is **not** established. OEIS A060355 records the *mixed* case (`n` 2-full, `n+1`
   3-full) up to `10^22`, with only `8/9` and `12167/12168` known. The published search bound
-  for the purely 3-full case was not located by the author, so this note should not be read
-  as extending any record.
+  for the purely 3-full case was not located by the author, so this note is not a claim of
+  extending a record — it is a reproducible data point at the same order of magnitude.
 - The ABC conjecture implies only finitely many such pairs exist (remark by D. Turturean),
   so finding none is consistent with expectations.
 
 ## Reproduce
 
 ```
-python3 cubefull_search.py 1e19     # counts + consecutive pairs
-python3 cubefull_gaps.py  1e19      # gap statistics
+python3 cubefull_search.py 1e19     # counts + consecutive pairs, < 2^64
+python3 cubefull_gaps.py  1e19      # gap statistics, < 2^64
+python3 cubefull_1e22.py  1e22      # full range, Python ints
 ```
 
-Both scripts are pure Python 3 (the second uses `numpy` for sorting).
-Runtime for `10^19` is about 10 s and roughly 80 MB of memory on a laptop.
+Pure Python 3, standard library only, single core.
+`10^19`: about 13 s, under 1 GB. `10^22`: about 173 s, ~3.5 GB (98.6M values sorted).
 
 ## Citing
 
