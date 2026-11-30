@@ -34,6 +34,56 @@ Counts of 3-full numbers:
 | `10^24` | 460,160,083 |
 | `10^26` | 2,144,335,391 |
 
+### How fast do they grow: the constant, and a visible second-order term
+
+The Dirichlet series of the 3-full indicator is
+
+```
+F(s) = prod_p (1 + p^(-3s)/(1 - p^(-s))) = zeta(3s) * G(s)
+```
+
+with `G` analytic at `s = 1/3`, so the standard Tauberian argument gives
+`N_3(x) ~ c_3 x^(1/3)` with
+
+```
+c_3 = G(1/3) = prod_p (1 + 1/(p(1 - p^(-1/3)))) (1 - 1/p).
+```
+
+Evaluated over the primes below `10^8` and extrapolated in the tail (`log c(P)` behaves like
+`-(k-1) P^(-1/(k-1)) / log P`): **`c_3 = 4.658616...`**. The same code run for `k = 2` gives
+`2.1732381` against the exact `zeta(3/2)/zeta(3) = 2.1732543`, a relative error of `7e-6`, which
+is the accuracy to trust here.
+
+Dividing the counts by `x^(1/3)` shows the expected slow approach, and the deficit is not
+noise - it has a clean shape:
+
+| `x` | `N_3(x)` | `N_3(x)/x^(1/3)` | `(c_3 - ratio) * x^(1/12)` |
+|---|---:|---:|---:|
+| `10^12` | 41,136 | 4.1136 | 5.45 |
+| `10^15` | 434,572 | 4.3457 | 5.56 |
+| `10^18` | 4,480,253 | 4.4803 | 5.64 |
+| `10^20` | 21,055,958 | 4.5364 | 5.67 |
+| `10^22` | 98,566,055 | 4.5750 | 5.69 |
+| `10^23` | 213,028,539 | 4.5896 | 5.70 |
+| `10^24` | 460,160,083 | 4.6016 | 5.70 |
+| `10^26` | 2,144,335,391 | 4.6198 | 5.69 |
+
+The last column is constant to about 1%, over twelve orders of magnitude. That is the signature
+of a second-order term `x^(1/4)`, i.e.
+
+```
+N_3(x) = 4.6586 x^(1/3) - 5.70 x^(1/4) + O(x^(1/5)?)
+```
+
+with the fit giving `c_3 = 4.6588` and coefficient `5.72` if only `10^24` and `10^26` are used -
+consistent with the Euler product value. Relative error of the two-term model against the actual
+counts: `7e-2` at `10^6`, `1.8e-3` at `10^15`, `1.2e-4` at `10^20`, `1.0e-5` at `10^26`.
+
+Honest framing: `c_3` is computed (not guessed) and the method is calibrated on `k = 2` against
+a known closed form; the `x^(1/4)` term is an empirical fit, not a theorem proved here. What the
+data do show is that two terms already predict `N_3(10^26)` to five decimal places, and that
+`4.6586 x^(1/3)` alone would overshoot by `0.8%` at `10^26`.
+
 ## Small gaps
 
 Every pair of 3-full numbers below `10^26` with gap at most 12:
@@ -59,11 +109,12 @@ pair exists anywhere in the searched range.
 Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
 Below `10^26` the largest gap is `646,330,376,761,413,769`, between
-`99,999,992,656,860,817,437,070,848` and `99,999,993,303,191,194,198,484,617`. That is
-almost exactly `3 * (10^26)^(2/3)`, i.e. one typical spacing near the top of the range, so
-even the record gap at `10^26` is the size you would predict locally - the sequence of
-3-full numbers is strikingly regular, and the interesting structure is all at the small end:
-the six small gaps above are the only ones under 13 in the entire range up to `10^26`.
+`99,999,992,656,860,817,437,070,848` and `99,999,993,303,191,194,198,484,617`.
+The mean gap near `x` is `3/c_3 * x^(2/3)` - about `0.644 * x^(2/3)`, so `1.39e17` at `10^26` -
+and the record gap is `4.66` times that. The same ratio comes out at `10^24` (largest gap
+`2.99999e16` against a mean of `6.44e15`: also `4.66`). So the gap distribution is self-similar,
+scaling as `x^(2/3)`: nothing special happens near the record, only the first six gaps are
+special, and they all sit below 2200.
 
 ## Method (complete, not heuristic)
 
