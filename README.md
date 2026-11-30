@@ -13,7 +13,7 @@ Problems in Number Theory*. The same question can be asked for k = 4, 5, ...
 
 | k | bound | k-full numbers found | consecutive pairs | min gap |
 |---|---|---:|---:|---:|
-| 3 | `10^24` | 460,160,083 | **0** | 3 |
+| 3 | `10^26` | 2,144,335,391 | **0** | 3 |
 | 4 | `10^30` | 289,668,548 | **0** | 13 |
 | 5 | `10^34` | 104,999,955 | **0** | 13 |
 | 6 | `10^38` | 60,070,880 | **0** | 63 |
@@ -32,10 +32,11 @@ Counts of 3-full numbers:
 | `10^19` | 9,718,457 |
 | `10^22` | 98,566,055 |
 | `10^24` | 460,160,083 |
+| `10^26` | 2,144,335,391 |
 
 ## Small gaps
 
-Every pair of 3-full numbers below `10^24` with gap at most 12:
+Every pair of 3-full numbers below `10^26` with gap at most 12:
 
 | pair | gap |
 |---|---:|
@@ -46,7 +47,7 @@ Every pair of 3-full numbers below `10^24` with gap at most 12:
 | 125, 128 | **3** |
 | 2187, 2197 | 10 |
 
-The minimum gap below `10^24` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
+The minimum gap below `10^26` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
 gaps 1 and 2 never occur. (`1` is 3-full vacuously, hence the pair `1, 8`.)
 
 For k = 4 and k = 5 the minimum gap below the stated bounds is **13**, first attained by
@@ -57,11 +58,12 @@ pair exists anywhere in the searched range.
 
 Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
-Below `10^24` the largest gap is `29,999,939,700,030,301`, between
-`999,996,970,003,060,298,969,699` and `999,997,000,002,999,999,000,000`. That is about
-`3 * (10^24)^(2/3) = 3e16`, i.e. roughly one typical spacing at the top of the range: the
-sequence is unusually regular, the record gap is only about as large as the gap you expect
-to see locally near the end of the search.
+Below `10^26` the largest gap is `646,330,376,761,413,769`, between
+`99,999,992,656,860,817,437,070,848` and `99,999,993,303,191,194,198,484,617`. That is
+almost exactly `3 * (10^26)^(2/3)`, i.e. one typical spacing near the top of the range, so
+even the record gap at `10^26` is the size you would predict locally - the sequence of
+3-full numbers is strikingly regular, and the interesting structure is all at the small end:
+the six small gaps above are the only ones under 13 in the entire range up to `10^26`.
 
 ## Method (complete, not heuristic)
 
@@ -116,13 +118,25 @@ seconds. Memory is the binding constraint, not time: the whole sorted array has 
 `10^38` runs stop there because `10^38` is already close to the `__int128` ceiling of about
 `3.4 * 10^38`.
 
+### Beyond RAM: external merge sort
+
+`k = 3` to `10^26` means 2.14 billion values, 34 GB of 128-bit integers - too much for this
+laptop's 16 GB. `kfull_ext.c` sorts in fixed-size runs (33.5M values, 512 MB), writes each run
+to disk, then does one k-way merge with a binary heap, scanning gaps as the merged stream
+passes. 64 runs, 34 GB written and read, 579 s end to end. The merge is exact: no sampling,
+no Bloom filters, every value is compared to its true successor.
+
+Cross-check at `10^22`: 98,566,055 values, exactly the count the independent Python
+enumeration produced, with the same six small gaps.
+
 ## What this does *not* show
 
-- It does not answer Erdos #366. It only rules out solutions below `10^24` for k = 3.
+- It does not answer Erdos #366. It only rules out solutions below `10^26` for k = 3.
 - Novelty is **not** established. OEIS A060355 records the *mixed* case (`n` 2-full, `n+1`
   3-full) up to `10^22`, with only `8/9` and `12167/12168` known. The published search bound
   for the purely 3-full case was not located by the author, so this note is not a claim of
-  extending a record -- it is a reproducible data point at the same order of magnitude.
+  extending a record: it is a reproducible data point, now four orders of magnitude past
+  `10^22`.
 - The ABC conjecture implies only finitely many such pairs exist (remark by D. Turturean),
   so finding none is consistent with expectations.
 
@@ -135,6 +149,7 @@ python3 cubefull_1e22.py  1e22      # k = 3, full range
 python3 cubefull_extra.py           # k = 3 to 1e22, k = 4 to 1e24, k = 5 to 1e30
 python3 check_enum.py               # brute-force cross-check
 gcc -O2 -o kfull.exe kfull.c && ./kfull.exe 6 100000000000000000000000000000000000000
+gcc -O2 -o kfull_ext.exe kfull_ext.c && ./kfull_ext.exe 3 100000000000000000000000000 33554432
 ```
 
 Pure Python 3, standard library only, single core.
