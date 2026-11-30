@@ -57,6 +57,12 @@ pair exists anywhere in the searched range.
 
 Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
+Below `10^24` the largest gap is `29,999,939,700,030,301`, between
+`999,996,970,003,060,298,969,699` and `999,997,000,002,999,999,000,000`. That is about
+`3 * (10^24)^(2/3) = 3e16`, i.e. roughly one typical spacing at the top of the range: the
+sequence is unusually regular, the record gap is only about as large as the gap you expect
+to see locally near the end of the search.
+
 ## Method (complete, not heuristic)
 
 For every `k >= 2`, a k-full `n` has a unique decomposition
@@ -92,6 +98,7 @@ beyond them. Same bound, same count, same minimum gap every time:
 | k | bound | Python count | C count | min gap |
 |---|---|---:|---:|---:|
 | 3 | `10^15` | 434,572 | 434,572 | 3 |
+| 3 | `10^22` | 98,566,055 | 98,566,055 | 3 |
 | 4 | `10^24` | 8,684,365 | 8,684,365 | 13 |
 | 5 | `10^30` | 15,739,125 | 15,739,125 | 13 |
 
