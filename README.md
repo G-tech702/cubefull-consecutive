@@ -13,7 +13,7 @@ Problems in Number Theory*. The same question can be asked for k = 4, 5, ...
 
 | k | bound | k-full numbers found | consecutive pairs | min gap |
 |---|---|---:|---:|---:|
-| 3 | `10^22` | 98,566,055 | **0** | 3 |
+| 3 | `10^24` | 460,160,083 | **0** | 3 |
 | 4 | `10^30` | 289,668,548 | **0** | 13 |
 | 5 | `10^34` | 104,999,955 | **0** | 13 |
 | 6 | `10^38` | 60,070,880 | **0** | 63 |
@@ -31,10 +31,11 @@ Counts of 3-full numbers:
 | `10^18` | 4,480,253 |
 | `10^19` | 9,718,457 |
 | `10^22` | 98,566,055 |
+| `10^24` | 460,160,083 |
 
 ## Small gaps
 
-Every pair of 3-full numbers below `10^22` with gap at most 12:
+Every pair of 3-full numbers below `10^24` with gap at most 12:
 
 | pair | gap |
 |---|---:|
@@ -45,7 +46,7 @@ Every pair of 3-full numbers below `10^22` with gap at most 12:
 | 125, 128 | **3** |
 | 2187, 2197 | 10 |
 
-The minimum gap below `10^22` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
+The minimum gap below `10^24` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
 gaps 1 and 2 never occur. (`1` is 3-full vacuously, hence the pair `1, 8`.)
 
 For k = 4 and k = 5 the minimum gap below the stated bounds is **13**, first attained by
@@ -102,15 +103,15 @@ gcc -O2 -o kfull.exe kfull.c
 ./kfull.exe 4 1000000000000000000000000000000    # k, then the bound as full digits
 ```
 
-Timings on one core of a laptop: `k = 4` to `10^30` 125 s (peak RAM about 4.6 GB, sorting
-2.9e8 values); `k = 5` to `10^34` 29 s; `k = 6` to `10^38` 16 s; `k = 7` and `k = 8` a few
+Timings on one core of a laptop: `k = 3` to `10^24` 137 s (peak RAM about 7.4 GB, sorting
+4.6e8 values); `k = 4` to `10^30` 125 s (peak RAM about 4.6 GB, sorting 2.9e8 values); `k = 5` to `10^34` 29 s; `k = 6` to `10^38` 16 s; `k = 7` and `k = 8` a few
 seconds. Memory is the binding constraint, not time: the whole sorted array has to fit. The
 `10^38` runs stop there because `10^38` is already close to the `__int128` ceiling of about
 `3.4 * 10^38`.
 
 ## What this does *not* show
 
-- It does not answer Erdos #366. It only rules out solutions below `10^22` for k = 3.
+- It does not answer Erdos #366. It only rules out solutions below `10^24` for k = 3.
 - Novelty is **not** established. OEIS A060355 records the *mixed* case (`n` 2-full, `n+1`
   3-full) up to `10^22`, with only `8/9` and `12167/12168` known. The published search bound
   for the purely 3-full case was not located by the author, so this note is not a claim of
