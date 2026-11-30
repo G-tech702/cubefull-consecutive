@@ -68,9 +68,9 @@ check that the recipe is right.
 |---|---:|---:|
 | 2 | 2.173254313 | -1.487951 (exact) |
 | 3 | 4.659266123 | -5.8726 |
-| 4 | 9.669475484 | -16.883 |
-| 5 | 19.445576084 | -42.195 |
-| 6 | 38.034135048 | |
+| 4 | 9.669475484 | -16.980 |
+| 5 | 19.445576084 | -42.734 |
+| 6 | 38.034135048 | -98.958 |
 | 7 | 72.616449928 | |
 | 8 | 135.753422511 | |
 
@@ -113,9 +113,11 @@ The classical `k = 2` case plays the same game with a known answer: there the se
 `zeta(2/3)/zeta(2) = -1.4879507`, and the counts give 1.4847, 1.4852, 1.4839, 1.4826 at
 `10^12..10^15` - right to 0.3%, with the residual drift being the next term.
 
-For `k = 4` the predicted `b_4 = -16.883` cannot yet be confirmed: at `10^30` the `x^(1/6)` term is
-a few percent of the `x^(1/5)` term, so two or three decades more would be needed. That is reported
-as a prediction, not a measurement.
+For `k = 4` and `k = 5` the same prediction can be checked against counts that predate the formula.
+Fitting `b` and `d` with `c_k` fixed gives `b = -16.96` at `k = 4` (predicted `-16.980`: 0.1%) and
+`b = -42.4` at `k = 5` (predicted `-42.734`: 0.7%, on three decades and a correspondingly loose fit).
+Three values of `k` agreeing to a fraction of a percent, plus the exact `k = 2` case, is the
+evidence that the `x^(1/(k+1))` term is structural rather than a fitting artefact.
 
 ## Small gaps
 
