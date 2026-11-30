@@ -1,20 +1,25 @@
-# Consecutive 3-full integers: a verified search to 10^22
+# Consecutive k-full integers: verified searches for k = 3, 4, 5
 
 **Status: computational note. Not a proof. Not a claim of a record.**
 
 ## Question
 
-A positive integer `n` is **3-full** (cube-full) if `p^3 | n` for every prime `p` dividing `n`.
-Erdős (1976) asked whether any two *consecutive* integers can both be 3-full; this is the
-weaker form of Erdős Problem #366 (<https://www.erdosproblems.com/366>), also discussed as
-problem B16 in Guy's *Unsolved Problems in Number Theory*.
+`n` is **k-full** if `p^k | n` for every prime `p | n`. Erdos (1976) asked whether two
+consecutive integers can both be 3-full; this is the weaker form of Erdos Problem #366
+(<https://www.erdosproblems.com/366>), also discussed as problem B16 in Guy's *Unsolved
+Problems in Number Theory*. The same question can be asked for k = 4, 5, ...
 
-## Result
+## Results
 
-No two consecutive 3-full integers exist below `10^22`.
-In fact no two 3-full integers below `10^22` differ by 1 or by 2: the smallest possible gap is 3.
+| k | bound | k-full numbers found | consecutive pairs |
+|---|---|---:|---:|
+| 3 | `10^22` | 98,566,055 | **0** |
+| 4 | `10^24` | 8,684,365 | **0** |
+| 5 | `10^30` | 15,739,125 | **0** |
 
-| `N` | number of 3-full integers `<= N` |
+Counts of 3-full numbers:
+
+| `N` | 3-full numbers `<= N` |
 |---|---:|
 | `10^6` | 307 |
 | `10^9` | 3,721 |
@@ -24,61 +29,81 @@ In fact no two 3-full integers below `10^22` differ by 1 or by 2: the smallest p
 | `10^19` | 9,718,457 |
 | `10^22` | 98,566,055 |
 
-Gap statistics up to `10^19`:
+## Small gaps
 
-- consecutive pairs (gap 1): **0**
-- gaps `<= 6`: exactly two pairs
-  - `27 = 3^3` and `32 = 2^5`, gap 5
-  - `125 = 5^3` and `128 = 2^7`, gap 3
-- minimum gap: **3**; maximum gap: `13,924,557,219,427`
+Every pair of 3-full numbers below `10^22` with gap at most 12:
+
+| pair | gap |
+|---|---:|
+| 1, 8 | 7 |
+| 8, 16 | 8 |
+| 16, 27 | 11 |
+| 27, 32 | 5 |
+| 125, 128 | **3** |
+| 2187, 2197 | 10 |
+
+The minimum gap below `10^22` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
+gaps 1 and 2 never occur. (`1` is 3-full vacuously, hence the pair `1, 8`.)
+
+For k = 4 and k = 5 the minimum gap below the stated bounds is **13**, first attained by
+`243 = 3^5` and `256 = 2^8`.
+
+Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
 ## Method (complete, not heuristic)
 
-Every 3-full `n` has a unique decomposition
+For every `k >= 2`, a k-full `n` has a unique decomposition
 
 ```
-n = A^3 * R,   A = prod p^floor(e_p/3),   R = prod p^(e_p mod 3)
+n = A^k * R,   A = prod p^floor(e_p/k),   R = prod p^(e_p mod k)
 ```
 
-so the exponents in `R` are 0, 1 or 2, and every prime of `R` divides `A`, i.e.
-`R | rad(A)^2`. Conversely every `A^3 * R` with `R | rad(A)^2` is 3-full.
-Therefore
+so the exponents in `R` lie in `0..k-1` and every prime of `R` divides `A` (equivalently
+`R | rad(A)^(k-1)`). Conversely every such `A^k * R` is k-full. Hence
 
 ```
-{ n <= N : n is 3-full } = { A^3 * R <= N : R | rad(A)^2 }
+{ n <= N : n k-full } = { A^k * R <= N : R | rad(A)^(k-1) }
 ```
 
-is a duplicate-free, complete enumeration; it suffices to loop over `A <= N^(1/3)` and, for
-each `A`, over the `3^omega(A)` divisors `R` of `rad(A)^2`.
+is a duplicate-free, complete enumeration: loop over `A <= N^(1/k)` and, for each `A`, over
+the `k^omega(A)` divisors of `rad(A)^(k-1)`.
 
 ## Correctness check
 
-For `N = 2 * 10^5` the enumeration was compared against brute force (factor every integer,
-check that all exponents are at least 3). The two sets agree; the only extra element on the
-enumeration side is `n = 1`, which has no prime factors and is 3-full vacuously.
+`check_enum.py` compares the enumeration against brute force (factor every integer below
+`2 * 10^6`, check all exponents are at least k):
+
+| k | brute force | enumeration | symmetric difference |
+|---|---:|---:|---:|
+| 3 | 395 | 395 | 0 |
+| 4 | 147 | 147 | 0 |
+| 5 | 77 | 77 | 0 |
 
 ## What this does *not* show
 
-- It does not answer Erdős #366. It only rules out solutions below `10^22`.
+- It does not answer Erdos #366. It only rules out solutions below `10^22` for k = 3.
 - Novelty is **not** established. OEIS A060355 records the *mixed* case (`n` 2-full, `n+1`
   3-full) up to `10^22`, with only `8/9` and `12167/12168` known. The published search bound
   for the purely 3-full case was not located by the author, so this note is not a claim of
-  extending a record — it is a reproducible data point at the same order of magnitude.
+  extending a record -- it is a reproducible data point at the same order of magnitude.
 - The ABC conjecture implies only finitely many such pairs exist (remark by D. Turturean),
   so finding none is consistent with expectations.
 
 ## Reproduce
 
 ```
-python3 cubefull_search.py 1e19     # counts + consecutive pairs, < 2^64
-python3 cubefull_gaps.py  1e19      # gap statistics, < 2^64
-python3 cubefull_1e22.py  1e22      # full range, Python ints
+python3 cubefull_search.py 1e19     # k = 3, counts + pairs, < 2^64
+python3 cubefull_gaps.py  1e19      # k = 3, gap statistics, < 2^64
+python3 cubefull_1e22.py  1e22      # k = 3, full range
+python3 cubefull_extra.py           # k = 3 to 1e22, k = 4 to 1e24, k = 5 to 1e30
+python3 check_enum.py               # brute-force cross-check
 ```
 
 Pure Python 3, standard library only, single core.
-`10^19`: about 13 s, under 1 GB. `10^22`: about 173 s, ~3.5 GB (98.6M values sorted).
+`k = 3` to `10^22`: about 210 s, ~3.5 GB. `k = 4` to `10^24`: about 20 s.
+`k = 5` to `10^30`: about 50 s.
 
 ## Citing
 
-If you use this data, cite the note and, for the problem itself, the original Erdős sources
+If you use this data, cite the note and, for the problem itself, the original Erdos sources
 as listed on erdosproblems.com/366.
