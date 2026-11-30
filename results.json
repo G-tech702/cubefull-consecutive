@@ -105,7 +105,20 @@
       "1e17": [
         8,
         12167
+      ],
+      "1e18": [
+        8,
+        12167
+      ],
+      "1e19": [
+        8,
+        12167
       ]
+    },
+    "c_version": {
+      "compiler": "gcc 16.2.0 (MSYS2 UCRT64)",
+      "1e18_seconds": 275,
+      "1e19_seconds": 1029
     },
     "note": "independent check; OEIS A060355 claims no others below 1e22"
   }
