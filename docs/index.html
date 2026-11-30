@@ -48,7 +48,7 @@
     <thead><tr><th>k</th><th class="num">bound</th><th class="num">k-full numbers</th>
     <th class="num">consecutive pairs</th><th class="num">min gap</th></tr></thead>
     <tbody>
-      <tr><td>3</td><td class="num">10<sup>22</sup></td><td class="num">98,566,055</td><td class="num zero">0</td><td class="num">3</td></tr>
+      <tr><td>3</td><td class="num">10<sup>24</sup></td><td class="num">460,160,083</td><td class="num zero">0</td><td class="num">3</td></tr>
       <tr><td>4</td><td class="num">10<sup>30</sup></td><td class="num">289,668,548</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>5</td><td class="num">10<sup>34</sup></td><td class="num">104,999,955</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>6</td><td class="num">10<sup>38</sup></td><td class="num">60,070,880</td><td class="num zero">0</td><td class="num">63</td></tr>
@@ -69,7 +69,7 @@
 
   <h2>Why the bounds differ by k</h2>
   <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 is limited by
-  memory to 10<sup>22</sup> (about 10<sup>8</sup> values); k &gt;= 6 runs stop at 10<sup>38</sup>,
+  memory to 10<sup>24</sup> (about 4.6&times;10<sup>8</sup> values, 7.4 GB); k &gt;= 6 runs stop at 10<sup>38</sup>,
   near the ceiling of <code>unsigned __int128</code>. Everything ran on one core of a laptop.</p>
 
   <h2>What this does not show</h2>
