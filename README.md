@@ -119,6 +119,8 @@ below `10^22`. As an independent check running in the opposite direction, every 
 |---|---:|---|
 | `10^15` | 434,572 | 8, 12167 |
 | `10^17` | 2,062,437 | 8, 12167 |
+| `10^18` | 4,480,253 | 8, 12167 |
+| `10^19` | 9,718,457 | 8, 12167 |
 
 No third pair appears below `10^17`. Both known pairs check out:
 
@@ -129,4 +131,19 @@ This is five orders of magnitude short of the recorded `10^22`. Extending it nee
 compiled factorizer: pure Python factorization of order `10^6` numbers near `10^19`
 takes hours, and the machine used here has no C toolchain.
 
-Reproduce with `python3 mixed_check.py 1e17` (about 250 s).
+Reproduce with `python3 mixed_check.py 1e17` (about 250 s), or with the C version below.
+
+### C implementation
+
+`mixed_check.c` does the same enumeration with a Miller-Rabin + Pollard rho factorizer
+over `unsigned __int128`, compiled with gcc 16.2.0 (MSYS2 UCRT64, installed on the D: drive).
+It is roughly 15x faster than the Python version on this machine:
+
+| bound | values checked | wall time | pairs |
+|---|---:|---:|---|
+| `10^18` | 4,480,253 | 275 s | 8, 12167 |
+| `10^19` | 9,718,457 | 1029 s | 8, 12167 |
+
+Build: `gcc -O2 -o mixed_check.exe mixed_check.c`, then `mixed_check.exe <N>`.
+Above `1.8e19` the enumeration needs 128-bit values and this program does not cover it.
+
