@@ -224,5 +224,26 @@
       99999993303191194198484617
     ],
     "note": "essentially 3*(1e26)^(2/3); the record gap equals the local expected spacing"
+  },
+  "counting_constant_k3": {
+    "value": 4.658616,
+    "method": "Euler product over p < 1e8 with tail extrapolation; same code reproduces zeta(3/2)/zeta(3) = 2.1732543 to 7e-6 for k=2",
+    "dirichlet_series": "prod_p (1 + p^(-3s)/(1-p^(-s))) = zeta(3s) G(s), c3 = G(1/3)"
+  },
+  "two_term_model_k3": {
+    "formula": "N_3(x) = 4.6586 x^(1/3) - 5.70 x^(1/4)",
+    "rel_error": {
+      "1e6": 0.0697,
+      "1e15": 0.00176,
+      "1e20": 0.000122,
+      "1e24": -3.3e-06,
+      "1e26": 1e-05
+    },
+    "note": "deficit * x^(1/12) is constant at 5.70 +- 1% from 1e12 to 1e26"
+  },
+  "gap_scaling": {
+    "mean_gap": "0.644 * x^(2/3) = 3/c3 * x^(2/3)",
+    "max_over_mean_1e24": 4.66,
+    "max_over_mean_1e26": 4.66
   }
 }
