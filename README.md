@@ -13,7 +13,7 @@ Problems in Number Theory*. The same question can be asked for k = 4, 5, ...
 
 | k | bound | k-full numbers found | consecutive pairs | min gap |
 |---|---|---:|---:|---:|
-| 3 | `10^26` | 2,144,335,391 | **0** | 3 |
+| 3 | `10^27` | 4,626,664,451 | **0** | 3 |
 | 4 | `10^30` | 289,668,548 | **0** | 13 |
 | 5 | `10^34` | 104,999,955 | **0** | 13 |
 | 6 | `10^38` | 60,070,880 | **0** | 63 |
@@ -32,132 +32,94 @@ Counts of 3-full numbers:
 | `10^19` | 9,718,457 |
 | `10^22` | 98,566,055 |
 | `10^24` | 460,160,083 |
+| `10^25` | 993,533,517 |
 | `10^26` | 2,144,335,391 |
+| `10^27` | 4,626,664,451 |
 
-### How fast do they grow: the constant, and a visible second-order term
+### Growth: c_k, and the second-order terms in closed form
 
-The Dirichlet series of the 3-full indicator is
-
-```
-F(s) = prod_p (1 + p^(-3s)/(1 - p^(-s))) = zeta(3s) * G(s)
-```
-
-with `G` analytic at `s = 1/3`, so the standard Tauberian argument gives
-`N_3(x) ~ c_3 x^(1/3)` with
+The 3-full Dirichlet series is `F_3(s) = prod_p (1 + p^(-3s)/(1-p^(-s)))`. There is an exact
+identity behind everything below. With `y = p^(-s)`, multiplying by `(1-y)(1+y+...+y^(k-1))` gives
+`(1 + y^k/(1-y)) = (1 + y^(k+1) + ... + y^(2k-1))/(1-y^k)`, so for every `k`
 
 ```
-c_3 = G(1/3) = prod_p (1 + 1/(p(1 - p^(-1/3)))) (1 - 1/p).
+F_k(s) = zeta(ks) * prod_p (1 + p^(-(k+1)s) + ... + p^(-(2k-1)s)).
 ```
 
-Evaluated over the primes below `10^8` and extrapolated in the tail (`log c(P)` behaves like
-`-(k-1) P^(-1/(k-1)) / log P`): **`c_3 = 4.658616...`**. The same code run for `k = 2` gives
-`2.1732381` against the exact `zeta(3/2)/zeta(3) = 2.1732543`, a relative error of `7e-6`, which
-is the accuracy to trust here.
-
-Dividing the counts by `x^(1/3)` shows the expected slow approach, and the deficit is not
-noise - it has a clean shape:
-
-| `x` | `N_3(x)` | `N_3(x)/x^(1/3)` | `(c_3 - ratio) * x^(1/12)` |
-|---|---:|---:|---:|
-| `10^12` | 41,136 | 4.1136 | 5.45 |
-| `10^15` | 434,572 | 4.3457 | 5.56 |
-| `10^18` | 4,480,253 | 4.4803 | 5.64 |
-| `10^20` | 21,055,958 | 4.5364 | 5.67 |
-| `10^22` | 98,566,055 | 4.5750 | 5.69 |
-| `10^23` | 213,028,539 | 4.5896 | 5.70 |
-| `10^24` | 460,160,083 | 4.6016 | 5.70 |
-| `10^26` | 2,144,335,391 | 4.6198 | 5.69 |
-
-The last column is constant to about 1%, over twelve orders of magnitude. That is the signature
-of a second-order term `x^(1/4)`, i.e.
+For `k = 2` this is the classical `zeta(2s) zeta(3s)/zeta(6s)`. The product converges absolutely
+for `Re s > 1/(k+1)`, so after the pole at `s = 1/k` the next singularities are at
+`s = 1/(k+1), 1/(k+2), ...`, and Perron gives
 
 ```
-N_3(x) = 4.6586 x^(1/3) - 5.70 x^(1/4) + O(x^(1/5)?)
+N_k(x) = c_k x^(1/k) + b_k x^(1/(k+1)) + d_k x^(1/(k+2)) + ...
 ```
 
-with the fit giving `c_3 = 4.6588` and coefficient `5.72` if only `10^24` and `10^26` are used -
-consistent with the Euler product value. Relative error of the two-term model against the actual
-counts: `7e-2` at `10^6`, `1.8e-3` at `10^15`, `1.2e-4` at `10^20`, `1.0e-5` at `10^26`.
-
-Honest framing: `c_3` is computed (not guessed) and the method is calibrated on `k = 2` against
-a known closed form; the `x^(1/4)` term is an empirical fit, not a theorem proved here. What the
-data do show is that two terms already predict `N_3(10^26)` to five decimal places, and that
-`4.6586 x^(1/3)` alone would overshoot by `0.8%` at `10^26`.
-
-### The constants c_k, and a second-order term that can be checked exactly
-
-Running the same Euler product for every `k` gives the constants below (`10^8` primes, tail
-extrapolated). `k = 2` is a control: there the constant is known in closed form, and the computed
-value misses it by `7e-6`.
-
-| k | `c_k` | known closed form? |
-|---|---:|---|
-| 2 | 2.173238 | yes, `zeta(3/2)/zeta(3) = 2.1732543` |
-| 3 | 4.658616 | no |
-| 4 | 9.663873 | no |
-| 5 | 19.419442 | no |
-| 6 | 37.945571 | no |
-| 7 | 72.369456 | no |
-| 8 | 135.149791 | no |
-
-(Accuracy degrades slowly with `k`, because the Euler-product tail behaves like
-`p^(-1-1/(k-1))`; treat the last digits as indicative.)
-
-Now the second-order term. For `k = 2` the whole Dirichlet series is a zeta ratio,
-`F_2(s) = zeta(2s) zeta(3s) / zeta(6s)`, which has a second pole at `s = 1/3`. Standard Perron
-then gives
+with every coefficient an explicit Euler product. Factoring out `zeta((k+1)s)` as well and
+evaluating what is left at `s = 1/(k+1)`:
 
 ```
-N_2(x) = c_2 x^(1/2) + (zeta(2/3)/zeta(2)) x^(1/3) + ...
+b_k = zeta(k/(k+1)) * prod_p (1 + p^(-(k+1)s) + ... + p^(-(2k-1)s)) (1 - p^(-(k+1)s))
 ```
 
-with `zeta(2/3)/zeta(2) = -1.4879507` (note `zeta(2/3) < 0`). So the deficit should satisfy
-`(c_2 - N_2/x^(1/2)) * x^(1/6) -> 1.48795`. Measured from the counts:
+at `s = 1/(k+1)`. For `k = 2` this collapses to `zeta(2/3)/zeta(2)`, the exact value, which is the
+check that the recipe is right.
 
-| `x` | `(c_2 - N_2(x)/x^(1/2)) x^(1/6)` |
-|---|---:|
-| `10^12` | 1.4847 |
-| `10^13` | 1.4852 |
-| `10^14` | 1.4839 |
-| `10^15` | 1.4826 |
+| k | `c_k` | `b_k` |
+|---|---:|---:|
+| 2 | 2.173254313 | -1.487951 (exact) |
+| 3 | 4.659266123 | -5.8726 |
+| 4 | 9.669475484 | -16.883 |
+| 5 | 19.445576084 | -42.195 |
+| 6 | 38.034135048 | |
+| 7 | 72.616449928 | |
+| 8 | 135.753422511 | |
 
-Agreement is `0.3%`, with the residual drifting as the next term comes in. That is the
-calibration: the procedure recovers a known coefficient to a few parts in a thousand.
+The `c_k` are computed from the product over `p < 10^8` with the tail handled by the prime-zeta
+function rather than a crude extrapolation; `k = 2` then reproduces `zeta(3/2)/zeta(3)` to nine
+digits. **Correction:** the first version of this note quoted `c_3 = 4.658616` and inferred a
+coefficient `5.70`. Both came from a bad tail extrapolation. The correct constant is
+`c_3 = 4.6592661...`, and with it the naive two-term reading of the data is not flat at all:
 
-For `k = 3` there is no such closed form, and one can check that no zeta ratio is available:
-`F_3(2) = 1.0224866` while `zeta(4)zeta(6)/zeta(12) = 1.1008232`. So the coefficient has to be
-measured, and the measurement is `5.70`:
+| `x` | `N_3(x)` | `(c_3 - N_3/x^(1/3)) x^(1/12)` |
+|---|---:|---:|
+| `10^12` | 41,136 | 5.457 |
+| `10^15` | 434,572 | 5.576 |
+| `10^18` | 4,480,253 | 5.661 |
+| `10^20` | 21,055,958 | 5.704 |
+| `10^22` | 98,566,055 | 5.739 |
+| `10^24` | 460,160,083 | 5.767 |
+| `10^26` | 2,144,335,391 | 5.788 |
+| `10^27` | 4,626,664,451 | 5.797 |
 
-| `x` | `(c_3 - N_3(x)/x^(1/3)) x^(1/12)` |
-|---|---:|
-| `10^12` | 5.45 |
-| `10^15` | 5.56 |
-| `10^18` | 5.64 |
-| `10^20` | 5.67 |
-| `10^22` | 5.70 |
-| `10^23` | 5.70 |
-| `10^24` | 5.70 |
-| `10^26` | 5.69 |
+The rise from 5.46 to 5.80 is not noise: it is the `x^(1/5)` term still being felt. Fitting
+`c_3 x^(1/3) + b x^(1/4) + d x^(1/5)` to `10^20..10^27` gives `b = 5.873`, `d = 1.681`, and the
+same two values come out from any sub-range of the data (5.872-5.873, 1.679-1.681). The Euler
+products above predict `b_3 = 5.8726` and `d_3 = 1.6824`. That is agreement to four digits between
+a fit to integer counts and a closed-form product.
 
-So `N_3(x) = c_3 x^(1/3) - 5.70 x^(1/4) + ...`, and the `k = 2` calibration says the `5.70` is
-good to about a percent, with the drift at small `x` being the next term.
+What that buys is a formula that can be checked where it was not fitted. With the analytic
+coefficients,
 
-Why `1/4`? Write `F(s) = zeta(3s) G(s)` with
-`G(s) = prod_p (1 + p^(-3s)/(1-p^(-s)))(1 - p^(-3s))`. The product for `G` converges absolutely
-only for `Re s > 1/4`, so pushing the Perron contour to that abscissa leaves an `x^(1/4)` term.
-In general the exponent is `1/(k+1)`. For `k = 2` that same abscissa, `1/3`, happens to be occupied
-by a genuine pole (of `zeta(3s)`, inside the zeta ratio), which is why its coefficient is exact. For
-`k >= 3` there is no pole there, only the edge of convergence, so the coefficient is a
-boundary-layer constant rather than a residue, and it is expected to drift logarithmically. That
-is what the `k = 3` numbers do (5.45 `->` 5.70 `->` 5.69) instead of converging sharply.
+```
+N_3(x) = 4.6592661 x^(1/3) - 5.8726 x^(1/4) + 1.6824 x^(1/5)
+```
 
-For `k = 4` the same measurement does not settle: the effective exponent comes out near `1/20.8`
-rather than `1/20`, and the implied coefficient slides from `15` to `16` across `10^24`-`10^30`.
-More terms matter there, and the data are too short to separate them. Reported as unresolved.
+predicts the count at `10^25` as 993,533,573; the run counted **993,533,517**, an error of 56
+(`5.6e-8`). Across the whole range the same three terms are good to `1.6e-4` at `10^12`, `3e-5` at
+`10^15`, and `2e-7` or better from `10^20` to `10^27`. The single leading term
+`c_3 x^(1/3)` alone overshoots by `0.8%` at `10^26`; three terms are accurate to `1e-7`.
+
+The classical `k = 2` case plays the same game with a known answer: there the second coefficient is
+`zeta(2/3)/zeta(2) = -1.4879507`, and the counts give 1.4847, 1.4852, 1.4839, 1.4826 at
+`10^12..10^15` - right to 0.3%, with the residual drift being the next term.
+
+For `k = 4` the predicted `b_4 = -16.883` cannot yet be confirmed: at `10^30` the `x^(1/6)` term is
+a few percent of the `x^(1/5)` term, so two or three decades more would be needed. That is reported
+as a prediction, not a measurement.
 
 ## Small gaps
 
-Every pair of 3-full numbers below `10^26` with gap at most 12:
+Every pair of 3-full numbers below `10^27` with gap at most 12:
 
 | pair | gap |
 |---|---:|
@@ -168,7 +130,7 @@ Every pair of 3-full numbers below `10^26` with gap at most 12:
 | 125, 128 | **3** |
 | 2187, 2197 | 10 |
 
-The minimum gap below `10^26` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
+The minimum gap below `10^27` is **3**, attained only by `125 = 5^3` and `128 = 2^7`;
 gaps 1 and 2 never occur. (`1` is 3-full vacuously, hence the pair `1, 8`.)
 
 For k = 4 and k = 5 the minimum gap below the stated bounds is **13**, first attained by
@@ -179,11 +141,11 @@ pair exists anywhere in the searched range.
 
 Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
-Below `10^26` the largest gap is `646,330,376,761,413,769`, between
-`99,999,992,656,860,817,437,070,848` and `99,999,993,303,191,194,198,484,617`.
-The mean gap near `x` is `3/c_3 * x^(2/3)` - about `0.644 * x^(2/3)`, so `1.39e17` at `10^26` -
-and the record gap is `4.66` times that. The same ratio comes out at `10^24` (largest gap
-`2.99999e16` against a mean of `6.44e15`: also `4.66`). So the gap distribution is self-similar,
+Below `10^27` the largest gap is `2,999,993,730,000,327,601`, between
+`999,999,685,000,033,074,998,842,375` and `999,999,688,000,032,447,998,875,136`.
+The mean gap near `x` is `3/c_3 * x^(2/3)` - about `0.644 * x^(2/3)`, so `6.44e17` at `10^27` -
+and the record gap is `4.66` times that. The same ratio came out at `10^26` (`6.46e17` against
+`1.39e17`) and at `10^24` (`3.00e16` against `6.44e15`). So the gap distribution is self-similar,
 scaling as `x^(2/3)`: nothing special happens near the record, only the first six gaps are
 special, and they all sit below 2200.
 
@@ -246,14 +208,15 @@ seconds. Memory is the binding constraint, not time: the whole sorted array has 
 laptop's 16 GB. `kfull_ext.c` sorts in fixed-size runs (33.5M values, 512 MB), writes each run
 to disk, then does one k-way merge with a binary heap, scanning gaps as the merged stream
 passes. 64 runs, 34 GB written and read, 579 s end to end. The merge is exact: no sampling,
-no Bloom filters, every value is compared to its true successor.
+no Bloom filters, every value is compared to its true successor. Pushing to `10^27` is 4.63
+billion values, 138 runs, 69 GB on disk, 1224 s - the same code, just more disk.
 
 Cross-check at `10^22`: 98,566,055 values, exactly the count the independent Python
 enumeration produced, with the same six small gaps.
 
 ## What this does *not* show
 
-- It does not answer Erdos #366. It only rules out solutions below `10^26` for k = 3.
+- It does not answer Erdos #366. It only rules out solutions below `10^27` for k = 3.
 - Novelty is **not** established. OEIS A060355 records the *mixed* case (`n` 2-full, `n+1`
   3-full) up to `10^22`, with only `8/9` and `12167/12168` known. The published search bound
   for the purely 3-full case was not located by the author, so this note is not a claim of
