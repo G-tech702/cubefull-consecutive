@@ -4,8 +4,8 @@
   "results": [
     {
       "k": 3,
-      "bound": "1e24",
-      "count": 460160083,
+      "bound": "1e26",
+      "count": 2144335391,
       "consecutive_pairs": 0,
       "min_gap": 3
     },
@@ -53,7 +53,8 @@
     "10^18": 4480253,
     "10^19": 9718457,
     "10^22": 98566055,
-    "1e24": 460160083
+    "1e24": 460160083,
+    "1e26": 2144335391
   },
   "min_gap_pair_4_5_full": [
     243,
@@ -172,9 +173,19 @@
     "kfull.c": "unsigned __int128 enumeration, sorts all k-full values, reports counts, consecutive pairs and gaps <= 12",
     "peak_ram_k4_1e30": "~4.6 GB",
     "i128_ceiling": "~3.4e38",
-    "peak_ram_k3_1e24": "~7.4 GB"
+    "peak_ram_k3_1e24": "~7.4 GB",
+    "kfull_ext.c": "external merge sort: 33.5M values per sorted run, 64 runs, 34 GB on disk, one pass merge",
+    "k3_1e26_run": "579 s, 64 runs, 2,144,335,391 values"
   },
-  "small_gaps_3full_1e24": [
+  "gap_stats_3full_1e24": {
+    "max_gap": 29999939700030301,
+    "between": [
+      999996970003060298969699,
+      999997000002999999000000
+    ],
+    "note": "about 3*(1e24)^(2/3); compare median 3.99e11 at 1e19"
+  },
+  "small_gaps_3full_1e26": [
     [
       1,
       8,
@@ -206,12 +217,12 @@
       10
     ]
   ],
-  "gap_stats_3full_1e24": {
-    "max_gap": 29999939700030301,
+  "gap_stats_3full_1e26": {
+    "max_gap": 646330376761413769,
     "between": [
-      999996970003060298969699,
-      999997000002999999000000
+      99999992656860817437070848,
+      99999993303191194198484617
     ],
-    "note": "about 3*(1e24)^(2/3); compare median 3.99e11 at 1e19"
+    "note": "essentially 3*(1e26)^(2/3); the record gap equals the local expected spacing"
   }
 }
