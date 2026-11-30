@@ -48,7 +48,7 @@
     <thead><tr><th>k</th><th class="num">bound</th><th class="num">k-full numbers</th>
     <th class="num">consecutive pairs</th><th class="num">min gap</th></tr></thead>
     <tbody>
-      <tr><td>3</td><td class="num">10<sup>24</sup></td><td class="num">460,160,083</td><td class="num zero">0</td><td class="num">3</td></tr>
+      <tr><td>3</td><td class="num">10<sup>26</sup></td><td class="num">2,144,335,391</td><td class="num zero">0</td><td class="num">3</td></tr>
       <tr><td>4</td><td class="num">10<sup>30</sup></td><td class="num">289,668,548</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>5</td><td class="num">10<sup>34</sup></td><td class="num">104,999,955</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>6</td><td class="num">10<sup>38</sup></td><td class="num">60,070,880</td><td class="num zero">0</td><td class="num">63</td></tr>
@@ -60,9 +60,9 @@
   and early: <code>125 = 5^3</code> and <code>128 = 2^7</code> are 3 apart; <code>243 = 3^5</code> and
   <code>256 = 2^8</code> are 13 apart, which is also the minimum for k = 4 and k = 5.</p>
 
-  <p>Only six pairs with gap at most 12 exist below 10<sup>24</sup> &mdash; the same six as below
-  10<sup>22</sup>. The largest gap below 10<sup>24</sup> is 29,999,939,700,030,301, roughly
-  <code>3&middot;(10^24)^(2/3)</code>, i.e. about one typical spacing near the top of the range.</p>
+  <p>Only six pairs with gap at most 12 exist below 10<sup>26</sup> &mdash; the same six as below
+  10<sup>22</sup>. The largest gap below 10<sup>26</sup> is 646,330,376,761,413,769, almost exactly
+  <code>3&middot;(10^26)^(2/3)</code>: even the record gap is only the local expected spacing.</p>
 
   <h2>Method &mdash; complete, not heuristic</h2>
   <p>Every k-full number factors uniquely as</p>
@@ -72,8 +72,8 @@
   no duplicates, nothing missed. The C program sorts every value and scans for adjacent entries.</p>
 
   <h2>Why the bounds differ by k</h2>
-  <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 is limited by
-  memory to 10<sup>24</sup> (about 4.6&times;10<sup>8</sup> values, 7.4 GB); k &gt;= 6 runs stop at 10<sup>38</sup>,
+  <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 goes to 10<sup>26</sup> (2.14&times;10<sup>9</sup> values) by sorting 64 runs of
+  33.5M values on disk and merging them; k &gt;= 6 runs stop at 10<sup>38</sup>,
   near the ceiling of <code>unsigned __int128</code>. Everything ran on one core of a laptop.</p>
 
   <h2>What this does not show</h2>
