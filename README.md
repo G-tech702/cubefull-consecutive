@@ -107,3 +107,26 @@ Pure Python 3, standard library only, single core.
 
 If you use this data, cite the note and, for the problem itself, the original Erdos sources
 as listed on erdosproblems.com/366.
+
+## Mixed case: 3-full `m` with 2-full `m + 1`
+
+OEIS A060355 records the pairs `8/9` and `12167/12168` and states there are no others
+below `10^22`. As an independent check running in the opposite direction, every 3-full
+`m <= N` was enumerated and `m + 1` tested for 2-fullness by full factorization
+(Miller-Rabin + Pollard rho):
+
+| `N` | 3-full `m` tested | pairs found |
+|---|---:|---|
+| `10^15` | 434,572 | 8, 12167 |
+| `10^17` | 2,062,437 | 8, 12167 |
+
+No third pair appears below `10^17`. Both known pairs check out:
+
+- `8 = 2^3` (3-full), `9 = 3^2` (2-full)
+- `12167 = 23^3` (3-full), `12168 = 2^3 * 3^2 * 13^2` (2-full)
+
+This is five orders of magnitude short of the recorded `10^22`. Extending it needs a
+compiled factorizer: pure Python factorization of order `10^6` numbers near `10^19`
+takes hours, and the machine used here has no C toolchain.
+
+Reproduce with `python3 mixed_check.py 1e17` (about 250 s).
