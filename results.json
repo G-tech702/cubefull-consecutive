@@ -2,21 +2,111 @@
   "problem": "Erdos #366 (weak form) and its k-full analogues",
   "definition": "n is k-full if p^k | n for every prime p | n",
   "results": [
-    {"k": 3, "bound": "10^22", "count": 98566055, "consecutive_pairs": 0, "min_gap": 3},
-    {"k": 4, "bound": "10^24", "count": 8684365, "consecutive_pairs": 0, "min_gap": 13},
-    {"k": 5, "bound": "10^30", "count": 15739125, "consecutive_pairs": 0, "min_gap": 13}
+    {
+      "k": 3,
+      "bound": "10^22",
+      "count": 98566055,
+      "consecutive_pairs": 0,
+      "min_gap": 3
+    },
+    {
+      "k": 4,
+      "bound": "10^24",
+      "count": 8684365,
+      "consecutive_pairs": 0,
+      "min_gap": 13
+    },
+    {
+      "k": 5,
+      "bound": "10^30",
+      "count": 15739125,
+      "consecutive_pairs": 0,
+      "min_gap": 13
+    }
   ],
   "counts_3full": {
-    "10^6": 307, "10^9": 3721, "10^12": 41136,
-    "10^15": 434572, "10^18": 4480253, "10^19": 9718457, "10^22": 98566055
+    "10^6": 307,
+    "10^9": 3721,
+    "10^12": 41136,
+    "10^15": 434572,
+    "10^18": 4480253,
+    "10^19": 9718457,
+    "10^22": 98566055
   },
-  "small_gaps_3full_1e22": [[1,8,7],[8,16,8],[16,27,11],[27,32,5],[125,128,3],[2187,2197,10]],
-  "min_gap_pair_4_5_full": [243, 256],
-  "gap_stats_3full_1e19": {"median": 399000000000, "max": 13924557219427},
-  "cross_check_2e6": {"k3": [395,395,0], "k4": [147,147,0], "k5": [77,77,0]},
+  "small_gaps_3full_1e22": [
+    [
+      1,
+      8,
+      7
+    ],
+    [
+      8,
+      16,
+      8
+    ],
+    [
+      16,
+      27,
+      11
+    ],
+    [
+      27,
+      32,
+      5
+    ],
+    [
+      125,
+      128,
+      3
+    ],
+    [
+      2187,
+      2197,
+      10
+    ]
+  ],
+  "min_gap_pair_4_5_full": [
+    243,
+    256
+  ],
+  "gap_stats_3full_1e19": {
+    "median": 399000000000,
+    "max": 13924557219427
+  },
+  "cross_check_2e6": {
+    "k3": [
+      395,
+      395,
+      0
+    ],
+    "k4": [
+      147,
+      147,
+      0
+    ],
+    "k5": [
+      77,
+      77,
+      0
+    ]
+  },
   "status": "computational verification only; does not resolve the problem; no priority claimed",
   "related": {
     "oeis_mixed_case": "A060355: known 8/9 and 12167/12168, no others below 10^22",
     "reference_page": "https://www.erdosproblems.com/366"
+  },
+  "mixed_case_check": {
+    "direction": "3-full m, test m+1 for 2-full",
+    "bounds": {
+      "1e15": [
+        8,
+        12167
+      ],
+      "1e17": [
+        8,
+        12167
+      ]
+    },
+    "note": "independent check; OEIS A060355 claims no others below 1e22"
   }
 }
