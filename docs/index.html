@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consecutive k-full integers - verified computational searches</title>
+<style>
+  :root { --ink:#16181d; --mid:#5b6270; --line:#e2e5ea; --bg:#fbfbfa; --accent:#8a3324; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 ui-serif, Georgia, "Times New Roman", serif; }
+  main { max-width: 46rem; margin:0 auto; padding: 4.5rem 1.4rem 6rem; }
+  h1 { font-size: 1.9rem; line-height:1.25; margin:0 0 .6rem; letter-spacing:-.01em; }
+  .sub { color:var(--mid); font-size:.95rem; margin:0 0 2.6rem; }
+  h2 { font-size:1.05rem; margin:2.8rem 0 .9rem; letter-spacing:.01em; }
+  p { margin: 0 0 1.1rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.88em;
+         background:#f0f1f0; padding:.1em .35em; border-radius:3px; }
+  table { width:100%; border-collapse:collapse; margin:1.2rem 0 1.6rem; font-size:.94rem; }
+  th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); }
+  th { font-weight:600; color:var(--mid); font-size:.82rem; text-transform:uppercase;
+       letter-spacing:.06em; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .zero { color:var(--accent); font-weight:700; }
+  blockquote { margin:1.6rem 0; padding:.9rem 1.1rem; border-left:3px solid var(--line);
+               color:var(--mid); font-size:.95rem; background:#f6f6f4; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(138,51,36,.3); }
+  a:hover { border-bottom-color:var(--accent); }
+  footer { margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--line);
+           color:var(--mid); font-size:.85rem; }
+  .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.9rem;
+        display:block; margin:.8rem 0 1.2rem; color:#2a2d34; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Consecutive k&#8209;full integers</h1>
+  <p class="sub">Verified computational searches for k = 3, 4, ..., 8 &middot; a computational note, not a proof</p>
+
+  <p>An integer <code>n</code> is <strong>k-full</strong> if <code>p^k | n</code> for every prime
+  <code>p</code> dividing <code>n</code>. Erdos asked in 1976 whether two consecutive integers can
+  both be 3-full &mdash; the weaker form of <a href="https://www.erdosproblems.com/366">Erdos problem
+  #366</a>, also known as problem B16 in Guy's <em>Unsolved Problems in Number Theory</em>. The same
+  question can be asked for k = 4, 5, ...</p>
+
+  <h2>Results</h2>
+  <table>
+    <thead><tr><th>k</th><th class="num">bound</th><th class="num">k-full numbers</th>
+    <th class="num">consecutive pairs</th><th class="num">min gap</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td class="num">10<sup>22</sup></td><td class="num">98,566,055</td><td class="num zero">0</td><td class="num">3</td></tr>
+      <tr><td>4</td><td class="num">10<sup>30</sup></td><td class="num">289,668,548</td><td class="num zero">0</td><td class="num">13</td></tr>
+      <tr><td>5</td><td class="num">10<sup>34</sup></td><td class="num">104,999,955</td><td class="num zero">0</td><td class="num">13</td></tr>
+      <tr><td>6</td><td class="num">10<sup>38</sup></td><td class="num">60,070,880</td><td class="num zero">0</td><td class="num">63</td></tr>
+      <tr><td>7</td><td class="num">10<sup>38</sup></td><td class="num">10,678,965</td><td class="num zero">0</td><td class="num">127</td></tr>
+      <tr><td>8</td><td class="num">10<sup>38</sup></td><td class="num">2,906,147</td><td class="num zero">0</td><td class="num">255</td></tr>
+    </tbody>
+  </table>
+  <p>No two consecutive k-full integers exist anywhere in these ranges. The smallest gaps are tiny
+  and early: <code>125 = 5^3</code> and <code>128 = 2^7</code> are 3 apart; <code>243 = 3^5</code> and
+  <code>256 = 2^8</code> are 13 apart, which is also the minimum for k = 4 and k = 5.</p>
+
+  <h2>Method &mdash; complete, not heuristic</h2>
+  <p>Every k-full number factors uniquely as</p>
+  <span class="eq">n = A^k &middot; R, &nbsp; R | rad(A)^(k-1), &nbsp; exponents of R in 0..k-1</span>
+  <p>and conversely every such product is k-full. So looping over <code>A &lt;= N^(1/k)</code> and
+  the <code>k^omega(A)</code> admissible <code>R</code> enumerates the whole set exactly once &mdash;
+  no duplicates, nothing missed. The C program sorts every value and scans for adjacent entries.</p>
+
+  <h2>Why the bounds differ by k</h2>
+  <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 is limited by
+  memory to 10<sup>22</sup> (about 10<sup>8</sup> values); k &gt;= 6 runs stop at 10<sup>38</sup>,
+  near the ceiling of <code>unsigned __int128</code>. Everything ran on one core of a laptop.</p>
+
+  <h2>What this does not show</h2>
+  <blockquote>
+  It does not answer Erdos #366, and it does not claim a record. OEIS A060355 records the
+  <em>mixed</em> case (3-full <code>m</code> with 2-full <code>m+1</code>) up to 10<sup>22</sup>,
+  where only <code>8/9</code> and <code>12167/12168</code> are known; a published search bound for
+  the purely k-full case was not located, so these are reproducible data points, not a record claim.
+  If ABC holds, only finitely many such pairs exist at all, so finding none is expected.
+  </blockquote>
+
+  <p>Code, raw results and run logs: <a href="https://github.com/G-tech702/cubefull-consecutive">
+  github.com/G-tech702/cubefull-consecutive</a> (MIT). Reproduction is a single gcc command.</p>
+
+  <footer>
+    Prepared with a local AI agent on a laptop; every number above was produced by the programs in
+    the repository and cross-checked against an independent brute-force enumeration below 2&times;10<sup>6</sup>.
+  </footer>
+</main>
+</body>
+</html>
