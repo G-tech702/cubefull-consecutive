@@ -142,6 +142,15 @@ measured, and the measurement is `5.70`:
 So `N_3(x) = c_3 x^(1/3) - 5.70 x^(1/4) + ...`, and the `k = 2` calibration says the `5.70` is
 good to about a percent, with the drift at small `x` being the next term.
 
+Why `1/4`? Write `F(s) = zeta(3s) G(s)` with
+`G(s) = prod_p (1 + p^(-3s)/(1-p^(-s)))(1 - p^(-3s))`. The product for `G` converges absolutely
+only for `Re s > 1/4`, so pushing the Perron contour to that abscissa leaves an `x^(1/4)` term.
+In general the exponent is `1/(k+1)`. For `k = 2` that same abscissa, `1/3`, happens to be occupied
+by a genuine pole (of `zeta(3s)`, inside the zeta ratio), which is why its coefficient is exact. For
+`k >= 3` there is no pole there, only the edge of convergence, so the coefficient is a
+boundary-layer constant rather than a residue, and it is expected to drift logarithmically. That
+is what the `k = 3` numbers do (5.45 `->` 5.70 `->` 5.69) instead of converging sharply.
+
 For `k = 4` the same measurement does not settle: the effective exponent comes out near `1/20.8`
 rather than `1/20`, and the implied coefficient slides from `15` to `16` across `10^24`-`10^30`.
 More terms matter there, and the data are too short to separate them. Reported as unresolved.
