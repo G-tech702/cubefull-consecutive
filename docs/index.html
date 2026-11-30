@@ -82,6 +82,23 @@
   at 10<sup>26</sup>. The constant is computed, the x<sup>1/4</sup> term is an empirical fit; both
   are testable against the numbers in the repository.</p>
 
+  <h2>Is the second-order term real? A check against a known constant</h2>
+  <p>For k = 2 the whole Dirichlet series is a zeta ratio,
+  <code>&zeta;(2s)&zeta;(3s)/&zeta;(6s)</code>, which has a second pole at s = 1/3. The standard
+  Perron argument then fixes the next term exactly:</p>
+  <p class="eq" style="text-align:center">N<sub>2</sub>(x) = c<sub>2</sub> x<sup>1/2</sup> + (&zeta;(2/3)/&zeta;(2)) x<sup>1/3</sup>,
+  &nbsp; &zeta;(2/3)/&zeta;(2) = &minus;1.4879507</p>
+  <p>So the measured quantity <code>(c<sub>2</sub> &minus; N<sub>2</sub>/x<sup>1/2</sup>)&middot;x<sup>1/6</sup></code>
+  must tend to 1.48795. From the counts it comes out 1.4847, 1.4852, 1.4839, 1.4826 at
+  10<sup>12</sup>&hellip;10<sup>15</sup> &mdash; agreement to 0.3%. The procedure recovers a known
+  coefficient.</p>
+  <p>The same measurement for k = 3 gives 5.45 &rarr; 5.70 and then holds at 5.70 (10<sup>23</sup>,
+  10<sup>24</sup>) before edging to 5.69 at 10<sup>26</sup>. Unlike the k = 2 case there is no zeta
+  ratio to fall back on &mdash; the series value at s = 2 is 1.0224866, while
+  &zeta;(4)&zeta;(6)/&zeta;(12) = 1.1008232 &mdash; so 5.70 is a genuinely measured constant.
+  For k = 4 the same procedure does not settle (effective exponent near 1/20.8, not 1/20), and that
+  is reported as unresolved rather than smoothed over.</p>
+
   <h2>Method &mdash; complete, not heuristic</h2>
   <p>Every k-full number factors uniquely as</p>
   <span class="eq">n = A^k &middot; R, &nbsp; R | rad(A)^(k-1), &nbsp; exponents of R in 0..k-1</span>
