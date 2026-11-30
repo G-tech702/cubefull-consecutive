@@ -68,9 +68,9 @@ check that the recipe is right.
 |---|---:|---:|
 | 2 | 2.173254313 | -1.487951 (exact) |
 | 3 | 4.659266123 | -5.8726 |
-| 4 | 9.669475484 | -16.980 |
-| 5 | 19.445576084 | -42.734 |
-| 6 | 38.034135048 | -98.958 |
+| 4 | 9.669475484 | -16.981 |
+| 5 | 19.445576084 | -42.740 |
+| 6 | 38.034135048 | -98.998 |
 | 7 | 72.616449928 | |
 | 8 | 135.753422511 | |
 
@@ -105,9 +105,11 @@ N_3(x) = 4.6592661 x^(1/3) - 5.8726 x^(1/4) + 1.6824 x^(1/5)
 ```
 
 predicts the count at `10^25` as 993,533,573; the run counted **993,533,517**, an error of 56
-(`5.6e-8`). Across the whole range the same three terms are good to `1.6e-4` at `10^12`, `3e-5` at
-`10^15`, and `2e-7` or better from `10^20` to `10^27`. The single leading term
-`c_3 x^(1/3)` alone overshoots by `0.8%` at `10^26`; three terms are accurate to `1e-7`.
+(`5.6e-8`). A second blind point, at the non-round bound `2 * 10^26`, predicts 2,702,977,132 against
+a count of **2,702,977,115**: 17 off, `6.3e-9`. Across the whole range the same three terms are good
+to `1.6e-4` at `10^12`, `3e-5` at `10^15`, and `2e-7` or better from `10^20` to `10^27`. The single
+leading term `c_3 x^(1/3)` alone overshoots by `0.8%` at `10^26`; three terms are accurate to
+`1e-8` at the far end.
 
 The classical `k = 2` case plays the same game with a known answer: there the second coefficient is
 `zeta(2/3)/zeta(2) = -1.4879507`, and the counts give 1.4847, 1.4852, 1.4839, 1.4826 at
@@ -235,6 +237,7 @@ python3 cubefull_gaps.py  1e19      # k = 3, gap statistics, < 2^64
 python3 cubefull_1e22.py  1e22      # k = 3, full range
 python3 cubefull_extra.py           # k = 3 to 1e22, k = 4 to 1e24, k = 5 to 1e30
 python3 check_enum.py               # brute-force cross-check
+python3 constants.py                # c_k and b_k for k = 2..8 (tail closed by prime zeta)
 gcc -O2 -o kfull.exe kfull.c && ./kfull.exe 6 100000000000000000000000000000000000000
 gcc -O2 -o kfull_ext.exe kfull_ext.c && ./kfull_ext.exe 3 100000000000000000000000000 33554432
 ```
