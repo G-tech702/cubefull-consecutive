@@ -1,4 +1,4 @@
-# Consecutive k-full integers: verified searches for k = 3, 4, 5
+# Consecutive k-full integers: verified searches for k = 3, 4, ..., 8
 
 **Status: computational note. Not a proof. Not a claim of a record.**
 
@@ -11,11 +11,14 @@ Problems in Number Theory*. The same question can be asked for k = 4, 5, ...
 
 ## Results
 
-| k | bound | k-full numbers found | consecutive pairs |
-|---|---|---:|---:|
-| 3 | `10^22` | 98,566,055 | **0** |
-| 4 | `10^24` | 8,684,365 | **0** |
-| 5 | `10^30` | 15,739,125 | **0** |
+| k | bound | k-full numbers found | consecutive pairs | min gap |
+|---|---|---:|---:|---:|
+| 3 | `10^22` | 98,566,055 | **0** | 3 |
+| 4 | `10^30` | 289,668,548 | **0** | 13 |
+| 5 | `10^34` | 104,999,955 | **0** | 13 |
+| 6 | `10^38` | 60,070,880 | **0** | 63 |
+| 7 | `10^38` | 10,678,965 | **0** | 127 |
+| 8 | `10^38` | 2,906,147 | **0** | 255 |
 
 Counts of 3-full numbers:
 
@@ -46,7 +49,10 @@ The minimum gap below `10^22` is **3**, attained only by `125 = 5^3` and `128 = 
 gaps 1 and 2 never occur. (`1` is 3-full vacuously, hence the pair `1, 8`.)
 
 For k = 4 and k = 5 the minimum gap below the stated bounds is **13**, first attained by
-`243 = 3^5` and `256 = 2^8`.
+`243 = 3^5` and `256 = 2^8`. For k = 6, 7, 8 the minimum gaps are 63, 127, 255, attained by
+the pair `1, 2^k` (and, for k = 6, also by `64, 729`). For every k from 3 to 8 no two k-full
+numbers below the listed bound are closer than that, so in particular no consecutive k-full
+pair exists anywhere in the searched range.
 
 Up to `10^19` the 3-full gaps have median about `3.99e11` and maximum `13,924,557,219,427`.
 
@@ -79,6 +85,29 @@ the `k^omega(A)` divisors of `rad(A)^(k-1)`.
 | 4 | 147 | 147 | 0 |
 | 5 | 77 | 77 | 0 |
 
+The C enumeration (`kfull.c`) was checked against the Python numbers before being pushed
+beyond them. Same bound, same count, same minimum gap every time:
+
+| k | bound | Python count | C count | min gap |
+|---|---|---:|---:|---:|
+| 3 | `10^15` | 434,572 | 434,572 | 3 |
+| 4 | `10^24` | 8,684,365 | 8,684,365 | 13 |
+| 5 | `10^30` | 15,739,125 | 15,739,125 | 13 |
+
+`kfull.c` stores values in `unsigned __int128`, so it reaches bounds where `2^64` is far too
+small (`10^30`, `10^38`). It is a single file, no dependencies besides gcc:
+
+```
+gcc -O2 -o kfull.exe kfull.c
+./kfull.exe 4 1000000000000000000000000000000    # k, then the bound as full digits
+```
+
+Timings on one core of a laptop: `k = 4` to `10^30` 125 s (peak RAM about 4.6 GB, sorting
+2.9e8 values); `k = 5` to `10^34` 29 s; `k = 6` to `10^38` 16 s; `k = 7` and `k = 8` a few
+seconds. Memory is the binding constraint, not time: the whole sorted array has to fit. The
+`10^38` runs stop there because `10^38` is already close to the `__int128` ceiling of about
+`3.4 * 10^38`.
+
 ## What this does *not* show
 
 - It does not answer Erdos #366. It only rules out solutions below `10^22` for k = 3.
@@ -97,6 +126,7 @@ python3 cubefull_gaps.py  1e19      # k = 3, gap statistics, < 2^64
 python3 cubefull_1e22.py  1e22      # k = 3, full range
 python3 cubefull_extra.py           # k = 3 to 1e22, k = 4 to 1e24, k = 5 to 1e30
 python3 check_enum.py               # brute-force cross-check
+gcc -O2 -o kfull.exe kfull.c && ./kfull.exe 6 100000000000000000000000000000000000000
 ```
 
 Pure Python 3, standard library only, single core.
