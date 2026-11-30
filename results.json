@@ -4,24 +4,45 @@
   "results": [
     {
       "k": 3,
-      "bound": "10^22",
+      "bound": "1e22",
       "count": 98566055,
       "consecutive_pairs": 0,
       "min_gap": 3
     },
     {
       "k": 4,
-      "bound": "10^24",
-      "count": 8684365,
+      "bound": "1e30",
+      "count": 289668548,
       "consecutive_pairs": 0,
       "min_gap": 13
     },
     {
       "k": 5,
-      "bound": "10^30",
-      "count": 15739125,
+      "bound": "1e34",
+      "count": 104999955,
       "consecutive_pairs": 0,
       "min_gap": 13
+    },
+    {
+      "k": 6,
+      "bound": "1e38",
+      "count": 60070880,
+      "consecutive_pairs": 0,
+      "min_gap": 63
+    },
+    {
+      "k": 7,
+      "bound": "1e38",
+      "count": 10678965,
+      "consecutive_pairs": 0,
+      "min_gap": 127
+    },
+    {
+      "k": 8,
+      "bound": "1e38",
+      "count": 2906147,
+      "consecutive_pairs": 0,
+      "min_gap": 255
     }
   ],
   "counts_3full": {
@@ -121,5 +142,59 @@
       "1e19_seconds": 1029
     },
     "note": "independent check; OEIS A060355 claims no others below 1e22"
+  },
+  "c_cross_check": [
+    {
+      "k": 3,
+      "bound": "1e15",
+      "python": 434572,
+      "c": 434572,
+      "min_gap": 3
+    },
+    {
+      "k": 4,
+      "bound": "1e24",
+      "python": 8684365,
+      "c": 8684365,
+      "min_gap": 13
+    },
+    {
+      "k": 5,
+      "bound": "1e30",
+      "python": 15739125,
+      "c": 15739125,
+      "min_gap": 13
+    }
+  ],
+  "min_gap_pairs_k3_to_k8": {
+    "3": [
+      125,
+      128
+    ],
+    "4": [
+      243,
+      256
+    ],
+    "5": [
+      243,
+      256
+    ],
+    "6": [
+      1,
+      64
+    ],
+    "7": [
+      1,
+      128
+    ],
+    "8": [
+      1,
+      256
+    ]
+  },
+  "tooling": {
+    "kfull.c": "unsigned __int128 enumeration, sorts all k-full values, reports counts, consecutive pairs and gaps <= 12",
+    "peak_ram_k4_1e30": "~4.6 GB",
+    "i128_ceiling": "~3.4e38"
   }
 }
