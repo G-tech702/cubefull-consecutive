@@ -48,7 +48,7 @@
     <thead><tr><th>k</th><th class="num">bound</th><th class="num">k-full numbers</th>
     <th class="num">consecutive pairs</th><th class="num">min gap</th></tr></thead>
     <tbody>
-      <tr><td>3</td><td class="num">10<sup>26</sup></td><td class="num">2,144,335,391</td><td class="num zero">0</td><td class="num">3</td></tr>
+      <tr><td>3</td><td class="num">10<sup>27</sup></td><td class="num">4,626,664,451</td><td class="num zero">0</td><td class="num">3</td></tr>
       <tr><td>4</td><td class="num">10<sup>30</sup></td><td class="num">289,668,548</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>5</td><td class="num">10<sup>34</sup></td><td class="num">104,999,955</td><td class="num zero">0</td><td class="num">13</td></tr>
       <tr><td>6</td><td class="num">10<sup>38</sup></td><td class="num">60,070,880</td><td class="num zero">0</td><td class="num">63</td></tr>
@@ -60,51 +60,41 @@
   and early: <code>125 = 5^3</code> and <code>128 = 2^7</code> are 3 apart; <code>243 = 3^5</code> and
   <code>256 = 2^8</code> are 13 apart, which is also the minimum for k = 4 and k = 5.</p>
 
-  <p>Only six pairs with gap at most 12 exist below 10<sup>26</sup> &mdash; the same six as below
-  10<sup>22</sup>. The largest gap below 10<sup>26</sup> is 646,330,376,761,413,769, almost exactly
-  <code>3&middot;(10^26)^(2/3)</code>: even the record gap is only the local expected spacing.</p>
+  <p>Only six pairs with gap at most 12 exist below 10<sup>27</sup> &mdash; the same six as below
+  10<sup>22</sup>. The largest gap below 10<sup>27</sup> is 2,999,993,730,000,327,601, which is
+  4.66 times the mean spacing <code>(3/c<sub>3</sub>)x<sup>2/3</sup></code> &asymp; 6.44&times;10<sup>17</sup>.
+  The same factor 4.66 appears at 10<sup>24</sup> and 10<sup>26</sup>: the gap distribution is
+  self-similar, so the record gap is not special &mdash; only the six small ones are.</p>
 
   <h2>How many of them are there?</h2>
-  <p>The counting function has a clean shape. Its Dirichlet series is
-  <code>&prod;<sub>p</sub> (1 + p<sup>-3s</sup>/(1-p<sup>-s</sup>)) = &zeta;(3s)G(s)</code>, so
-  <code>N<sub>3</sub>(x) ~ c<sub>3</sub> x<sup>1/3</sup></code> with
-  <code>c<sub>3</sub> = &prod;<sub>p</sub> (1 + 1/(p(1-p<sup>-1/3</sup>)))(1-1/p)</code>.
-  Computed over the primes below 10<sup>8</sup> and extrapolated:
-  <strong>c<sub>3</sub> = 4.658616&hellip;</strong>. The same code returns 2.1732381 for k = 2,
-  against the exact &zeta;(3/2)/&zeta;(3) = 2.1732543 &mdash; that 7&times;10<sup>-6</sup> miss is
-  the accuracy to trust.</p>
-  <p>Dividing the counts by x<sup>1/3</sup> leaves a deficit that is not noise: multiplied by
-  x<sup>1/12</sup> it is constant at 5.70 &plusmn; 1% from 10<sup>12</sup> to 10<sup>26</sup>. That
-  is the fingerprint of a second-order term, and it fits</p>
-  <p class="eq" style="text-align:center">N<sub>3</sub>(x) = 4.6586 x<sup>1/3</sup> &minus; 5.70 x<sup>1/4</sup></p>
-  <p>which reproduces the actual counts to 1.2&times;10<sup>-4</sup> at 10<sup>20</sup> and
-  1.0&times;10<sup>-5</sup> at 10<sup>26</sup>. Taking only x<sup>1/3</sup> would overshoot by 0.8%
-  at 10<sup>26</sup>. The constant is computed, the x<sup>1/4</sup> term is an empirical fit; both
-  are testable against the numbers in the repository.</p>
-
-  <h2>Is the second-order term real? A check against a known constant</h2>
-  <p>For k = 2 the whole Dirichlet series is a zeta ratio,
-  <code>&zeta;(2s)&zeta;(3s)/&zeta;(6s)</code>, which has a second pole at s = 1/3. The standard
-  Perron argument then fixes the next term exactly:</p>
-  <p class="eq" style="text-align:center">N<sub>2</sub>(x) = c<sub>2</sub> x<sup>1/2</sup> + (&zeta;(2/3)/&zeta;(2)) x<sup>1/3</sup>,
-  &nbsp; &zeta;(2/3)/&zeta;(2) = &minus;1.4879507</p>
-  <p>So the measured quantity <code>(c<sub>2</sub> &minus; N<sub>2</sub>/x<sup>1/2</sup>)&middot;x<sup>1/6</sup></code>
-  must tend to 1.48795. From the counts it comes out 1.4847, 1.4852, 1.4839, 1.4826 at
-  10<sup>12</sup>&hellip;10<sup>15</sup> &mdash; agreement to 0.3%. The procedure recovers a known
-  coefficient.</p>
-  <p>The same measurement for k = 3 gives 5.45 &rarr; 5.70 and then holds at 5.70 (10<sup>23</sup>,
-  10<sup>24</sup>) before edging to 5.69 at 10<sup>26</sup>. Unlike the k = 2 case there is no zeta
-  ratio to fall back on &mdash; the series value at s = 2 is 1.0224866, while
-  &zeta;(4)&zeta;(6)/&zeta;(12) = 1.1008232 &mdash; so 5.70 is a genuinely measured constant.
-  <p>Why the 1/4? Because F(s) = &zeta;(3s)G(s) with
-  G(s) = &prod;<sub>p</sub>(1 + p<sup>&minus;3s</sup>/(1&minus;p<sup>&minus;s</sup>))(1&minus;p<sup>&minus;3s</sup>),
-  and that product converges absolutely only for Re s &gt; 1/4. Pushing the contour to that abscissa
-  leaves an x<sup>1/4</sup> term; in general the exponent is 1/(k+1). For k = 2 the same abscissa
-  1/3 is occupied by a real pole, which is why its coefficient is exact. For k &ge; 3 there is no
-  pole there, only the edge of convergence, so the coefficient is a boundary-layer constant and is
-  expected to drift logarithmically &mdash; which is what the k = 3 column does.</p>
-  <p>For k = 4 the same procedure does not settle (effective exponent near 1/20.8, not 1/20), and that
-  is reported as unresolved rather than smoothed over.</p>
+  <p>There is an exact identity behind the counting. With y = p<sup>&minus;s</sup>,
+  (1 + y<sup>k</sup>/(1&minus;y)) = (1 + y<sup>k+1</sup> + &hellip; + y<sup>2k&minus;1</sup>)/(1&minus;y<sup>k</sup>),
+  so for every k</p>
+  <p class="eq" style="text-align:center">F<sub>k</sub>(s) = &zeta;(ks) &middot; &prod;<sub>p</sub> (1 + p<sup>&minus;(k+1)s</sup> + &hellip; + p<sup>&minus;(2k&minus;1)s</sup>)</p>
+  <p>The product converges for Re s &gt; 1/(k+1), so after the pole at s = 1/k the next
+  singularities sit at s = 1/(k+1), 1/(k+2), &hellip;, and Perron gives</p>
+  <p class="eq" style="text-align:center">N<sub>k</sub>(x) = c<sub>k</sub> x<sup>1/k</sup> + b<sub>k</sub> x<sup>1/(k+1)</sup> + d<sub>k</sub> x<sup>1/(k+2)</sup> + &hellip;</p>
+  <p>with every coefficient an explicit Euler product. Here is the k = 3 line, with all three
+  coefficients computed, not fitted:</p>
+  <p class="eq" style="text-align:center">N<sub>3</sub>(x) = 4.6592661 x<sup>1/3</sup> &minus; 5.8726 x<sup>1/4</sup> + 1.6824 x<sup>1/5</sup></p>
+  <p>c<sub>3</sub> is the product over p &lt; 10<sup>8</sup> with its tail handled exactly by the
+  prime-zeta function; the same code returns &zeta;(3/2)/&zeta;(3) for k = 2 to nine digits. The
+  recipe for b<sub>k</sub> collapses at k = 2 to the exact &zeta;(2/3)/&zeta;(2) = &minus;1.4879507,
+  and the counts reproduce that to 0.3%, which is the calibration.</p>
+  <p>Agreement on the k = 3 line: fitting b and d to the integer counts at 10<sup>20</sup>&hellip;10<sup>27</sup>
+  gives 5.873 and 1.681 against the predicted 5.8726 and 1.6824. Better, the formula was then
+  applied where it had not been fitted: it predicts 993,533,573 three-full numbers below
+  10<sup>25</sup>, and the run counted 993,533,517 &mdash; 56 off, 5.6&times;10<sup>&minus;8</sup>. From
+  10<sup>20</sup> to 10<sup>27</sup> the three terms stay within 2&times;10<sup>&minus;7</sup>;
+  the leading term alone overshoots by 0.8% at 10<sup>26</sup>.</p>
+  <p><strong>Correction.</strong> An earlier version of this page gave c<sub>3</sub> = 4.658616 and
+  a second coefficient 5.70. Both came from a crude tail extrapolation of the Euler product. The
+  constant is 4.6592661, and with the right constant the two-term reading is not flat at all
+  (5.46 at 10<sup>12</sup> rising to 5.80 at 10<sup>27</sup>) &mdash; the x<sup>1/5</sup> term is
+  what fills the gap. The old numbers are recorded here rather than quietly dropped.</p>
+  <p>For k = 4 the predicted b<sub>4</sub> = &minus;16.883 cannot be confirmed yet: at
+  10<sup>30</sup> the x<sup>1/6</sup> term is a few percent of the x<sup>1/5</sup> term. That is
+  labelled a prediction, not a measurement.</p>
 
   <h2>Method &mdash; complete, not heuristic</h2>
   <p>Every k-full number factors uniquely as</p>
@@ -114,7 +104,7 @@
   no duplicates, nothing missed. The C program sorts every value and scans for adjacent entries.</p>
 
   <h2>Why the bounds differ by k</h2>
-  <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 goes to 10<sup>26</sup> (2.14&times;10<sup>9</sup> values) by sorting 64 runs of
+  <p>Density falls fast: about <code>x^(1/k)</code> numbers below <code>x</code>. k = 3 goes to 10<sup>27</sup> (4.63&times;10<sup>9</sup> values) by sorting 138 runs of
   33.5M values on disk and merging them; k &gt;= 6 runs stop at 10<sup>38</sup>,
   near the ceiling of <code>unsigned __int128</code>. Everything ran on one core of a laptop.</p>
 
