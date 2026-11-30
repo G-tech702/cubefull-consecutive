@@ -64,6 +64,24 @@
   10<sup>22</sup>. The largest gap below 10<sup>26</sup> is 646,330,376,761,413,769, almost exactly
   <code>3&middot;(10^26)^(2/3)</code>: even the record gap is only the local expected spacing.</p>
 
+  <h2>How many of them are there?</h2>
+  <p>The counting function has a clean shape. Its Dirichlet series is
+  <code>&prod;<sub>p</sub> (1 + p<sup>-3s</sup>/(1-p<sup>-s</sup>)) = &zeta;(3s)G(s)</code>, so
+  <code>N<sub>3</sub>(x) ~ c<sub>3</sub> x<sup>1/3</sup></code> with
+  <code>c<sub>3</sub> = &prod;<sub>p</sub> (1 + 1/(p(1-p<sup>-1/3</sup>)))(1-1/p)</code>.
+  Computed over the primes below 10<sup>8</sup> and extrapolated:
+  <strong>c<sub>3</sub> = 4.658616&hellip;</strong>. The same code returns 2.1732381 for k = 2,
+  against the exact &zeta;(3/2)/&zeta;(3) = 2.1732543 &mdash; that 7&times;10<sup>-6</sup> miss is
+  the accuracy to trust.</p>
+  <p>Dividing the counts by x<sup>1/3</sup> leaves a deficit that is not noise: multiplied by
+  x<sup>1/12</sup> it is constant at 5.70 &plusmn; 1% from 10<sup>12</sup> to 10<sup>26</sup>. That
+  is the fingerprint of a second-order term, and it fits</p>
+  <p class="eq" style="text-align:center">N<sub>3</sub>(x) = 4.6586 x<sup>1/3</sup> &minus; 5.70 x<sup>1/4</sup></p>
+  <p>which reproduces the actual counts to 1.2&times;10<sup>-4</sup> at 10<sup>20</sup> and
+  1.0&times;10<sup>-5</sup> at 10<sup>26</sup>. Taking only x<sup>1/3</sup> would overshoot by 0.8%
+  at 10<sup>26</sup>. The constant is computed, the x<sup>1/4</sup> term is an empirical fit; both
+  are testable against the numbers in the repository.</p>
+
   <h2>Method &mdash; complete, not heuristic</h2>
   <p>Every k-full number factors uniquely as</p>
   <span class="eq">n = A^k &middot; R, &nbsp; R | rad(A)^(k-1), &nbsp; exponents of R in 0..k-1</span>
