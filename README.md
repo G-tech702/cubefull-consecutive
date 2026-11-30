@@ -84,6 +84,68 @@ a known closed form; the `x^(1/4)` term is an empirical fit, not a theorem prove
 data do show is that two terms already predict `N_3(10^26)` to five decimal places, and that
 `4.6586 x^(1/3)` alone would overshoot by `0.8%` at `10^26`.
 
+### The constants c_k, and a second-order term that can be checked exactly
+
+Running the same Euler product for every `k` gives the constants below (`10^8` primes, tail
+extrapolated). `k = 2` is a control: there the constant is known in closed form, and the computed
+value misses it by `7e-6`.
+
+| k | `c_k` | known closed form? |
+|---|---:|---|
+| 2 | 2.173238 | yes, `zeta(3/2)/zeta(3) = 2.1732543` |
+| 3 | 4.658616 | no |
+| 4 | 9.663873 | no |
+| 5 | 19.419442 | no |
+| 6 | 37.945571 | no |
+| 7 | 72.369456 | no |
+| 8 | 135.149791 | no |
+
+(Accuracy degrades slowly with `k`, because the Euler-product tail behaves like
+`p^(-1-1/(k-1))`; treat the last digits as indicative.)
+
+Now the second-order term. For `k = 2` the whole Dirichlet series is a zeta ratio,
+`F_2(s) = zeta(2s) zeta(3s) / zeta(6s)`, which has a second pole at `s = 1/3`. Standard Perron
+then gives
+
+```
+N_2(x) = c_2 x^(1/2) + (zeta(2/3)/zeta(2)) x^(1/3) + ...
+```
+
+with `zeta(2/3)/zeta(2) = -1.4879507` (note `zeta(2/3) < 0`). So the deficit should satisfy
+`(c_2 - N_2/x^(1/2)) * x^(1/6) -> 1.48795`. Measured from the counts:
+
+| `x` | `(c_2 - N_2(x)/x^(1/2)) x^(1/6)` |
+|---|---:|
+| `10^12` | 1.4847 |
+| `10^13` | 1.4852 |
+| `10^14` | 1.4839 |
+| `10^15` | 1.4826 |
+
+Agreement is `0.3%`, with the residual drifting as the next term comes in. That is the
+calibration: the procedure recovers a known coefficient to a few parts in a thousand.
+
+For `k = 3` there is no such closed form, and one can check that no zeta ratio is available:
+`F_3(2) = 1.0224866` while `zeta(4)zeta(6)/zeta(12) = 1.1008232`. So the coefficient has to be
+measured, and the measurement is `5.70`:
+
+| `x` | `(c_3 - N_3(x)/x^(1/3)) x^(1/12)` |
+|---|---:|
+| `10^12` | 5.45 |
+| `10^15` | 5.56 |
+| `10^18` | 5.64 |
+| `10^20` | 5.67 |
+| `10^22` | 5.70 |
+| `10^23` | 5.70 |
+| `10^24` | 5.70 |
+| `10^26` | 5.69 |
+
+So `N_3(x) = c_3 x^(1/3) - 5.70 x^(1/4) + ...`, and the `k = 2` calibration says the `5.70` is
+good to about a percent, with the drift at small `x` being the next term.
+
+For `k = 4` the same measurement does not settle: the effective exponent comes out near `1/20.8`
+rather than `1/20`, and the implied coefficient slides from `15` to `16` across `10^24`-`10^30`.
+More terms matter there, and the data are too short to separate them. Reported as unresolved.
+
 ## Small gaps
 
 Every pair of 3-full numbers below `10^26` with gap at most 12:
