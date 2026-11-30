@@ -54,7 +54,9 @@
     "10^19": 9718457,
     "10^22": 98566055,
     "1e24": 460160083,
-    "1e26": 2144335391
+    "1e26": 2144335391,
+    "1e25": 993533517,
+    "1e27": 4626664451
   },
   "min_gap_pair_4_5_full": [
     243,
@@ -247,15 +249,15 @@
     "max_over_mean_1e26": 4.66
   },
   "ck_table": {
-    "2": 2.173238,
-    "3": 4.658616,
-    "4": 9.663873,
-    "5": 19.419442,
-    "6": 37.945571,
-    "7": 72.369456,
-    "8": 135.149791
+    "2": 2.173254313,
+    "3": 4.659266123,
+    "4": 9.669475484,
+    "5": 19.445576084,
+    "6": 38.034135048,
+    "7": 72.616449928,
+    "8": 135.753422511
   },
-  "ck_note": "Euler product over p<1e8 with tail extrapolation; k=2 reproduces zeta(3/2)/zeta(3) to 7e-6; accuracy degrades slowly with k",
+  "ck_note": "Euler product over p<1e8 with tail via prime-zeta function; k=2 reproduces zeta(3/2)/zeta(3) to 9 digits",
   "second_order": {
     "k2_exact": {
       "formula": "N_2(x) = zeta(3/2)/zeta(3) x^(1/2) + (zeta(2/3)/zeta(2)) x^(1/3)",
@@ -284,5 +286,57 @@
       "no_zeta_ratio": "F_3(2)=1.0224866 vs zeta(4)zeta(6)/zeta(12)=1.1008232"
     },
     "k4_status": "unresolved: effective exponent ~1/20.8, coefficient drifts 15..16"
+  },
+  "bk_table": {
+    "2": -1.487951,
+    "3": -5.8726,
+    "4": -16.883,
+    "5": -42.195
+  },
+  "bk_formula": "b_k = zeta(k/(k+1)) * prod_p (1+p^(-(k+1)s)+...+p^(-(2k-1)s))(1-p^(-(k+1)s)) at s=1/(k+1)",
+  "dk3": 1.6824,
+  "three_term_k3": {
+    "formula": "N_3(x) = 4.6592661 x^(1/3) - 5.8726 x^(1/4) + 1.6824 x^(1/5)",
+    "rel_error": {
+      "1e12": -0.00016,
+      "1e15": -3e-05,
+      "1e18": -6.6e-07,
+      "1e20": -1.7e-07,
+      "1e22": 2.9e-07,
+      "1e24": -1.8e-07,
+      "1e26": -1e-07,
+      "1e27": -4.6e-08
+    }
+  },
+  "blind_test_1e25": {
+    "predicted": 993533572.9,
+    "counted": 993533517,
+    "error": -55.9,
+    "relative": -5.6e-08,
+    "note": "formula coefficients fitted only on 1e20..1e27 of other decades; 1e25 computed after"
+  },
+  "two_term_drift_k3": {
+    "1e12": 5.457,
+    "1e15": 5.576,
+    "1e18": 5.661,
+    "1e20": 5.704,
+    "1e22": 5.739,
+    "1e24": 5.767,
+    "1e26": 5.788,
+    "1e27": 5.797
+  },
+  "gap_stats_3full_1e27": {
+    "max_gap": 2999993730000327601,
+    "lower": 999999685000033074998842375,
+    "upper": 999999688000032447998875136,
+    "mean_gap_model": 6.44e+17,
+    "max_over_mean": 4.66,
+    "min_gap": 3,
+    "small_le_12": 6
+  },
+  "superseded": {
+    "c3": 4.658616,
+    "second_coefficient": 5.7,
+    "reason": "crude tail extrapolation of the Euler product; corrected in v1.9"
   }
 }
