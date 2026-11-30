@@ -90,14 +90,17 @@ int main(int argc, char **argv) {
     }
     fprintf(stderr, "enumerated %zu %.0fs, sorting...\n", cnt, (double)clock()/CLOCKS_PER_SEC);
     qsort(v, cnt, sizeof(u128), cmp128);
-    int pairs = 0, small = 0; u128 mingap = 0; char b1[64], b2[64];
+    int pairs = 0, small = 0; u128 mingap = 0, maxgap = 0; u128 ma = 0, mb = 0; char b1[64], b2[64];
     for (size_t i = 1; i < cnt; i++) {
         u128 g = v[i] - v[i - 1];
         if (i == 1) mingap = g;
         if (g < mingap) mingap = g;
+        if (g > maxgap) { maxgap = g; ma = v[i - 1]; mb = v[i]; }
         if (g == 1) { pairs++; print_u128(v[i - 1], b1); print_u128(v[i], b2); printf("PAIR %s %s\n", b1, b2); }
         if (g <= 12) { small++; print_u128(v[i - 1], b1); print_u128(v[i], b2); printf("SMALL %s %s gap=%llu\n", b1, b2, (unsigned long long)g); }
     }
+    print_u128(ma, b1); print_u128(mb, b2);
+    printf("MAXGAP %s %s gap=", b1, b2); print_u128(maxgap, b1); printf("%s\n", b1);
     print_u128((u128)cnt, b1); print_u128(mingap, b2);
     printf("RESULT k=%d count=%s min_gap=%s pairs=%d small_le_12=%d time=%.0fs\n", k, b1, b2, pairs, small, (double)clock() / CLOCKS_PER_SEC);
     return 0;
