@@ -290,8 +290,9 @@
   "bk_table": {
     "2": -1.487951,
     "3": -5.8726,
-    "4": -16.883,
-    "5": -42.195
+    "4": -16.98,
+    "5": -42.734,
+    "6": -98.958
   },
   "bk_formula": "b_k = zeta(k/(k+1)) * prod_p (1+p^(-(k+1)s)+...+p^(-(2k-1)s))(1-p^(-(k+1)s)) at s=1/(k+1)",
   "dk3": 1.6824,
@@ -338,5 +339,22 @@
     "c3": 4.658616,
     "second_coefficient": 5.7,
     "reason": "crude tail extrapolation of the Euler product; corrected in v1.9"
+  },
+  "bk_check_fit": {
+    "k4": {
+      "fit": -16.96,
+      "predicted": -16.98,
+      "rel": "0.1%"
+    },
+    "k5": {
+      "fit": -42.4,
+      "predicted": -42.734,
+      "rel": "0.7% (3 decades, loose fit)"
+    },
+    "k3": {
+      "fit": -5.873,
+      "predicted": -5.8726,
+      "rel": "0.01%"
+    }
   }
 }
