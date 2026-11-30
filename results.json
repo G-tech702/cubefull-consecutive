@@ -1,27 +1,22 @@
 {
-  "problem": "Erdos #366, weak form: are there two consecutive 3-full integers?",
-  "definition": "n is 3-full if p^3 | n for every prime p | n",
-  "search_bound": "10^22",
-  "counts": {
-    "10^6": 307,
-    "10^9": 3721,
-    "10^12": 41136,
-    "10^15": 434572,
-    "10^18": 4480253,
-    "10^19": 9718457,
-    "10^22": 98566055
+  "problem": "Erdos #366 (weak form) and its k-full analogues",
+  "definition": "n is k-full if p^k | n for every prime p | n",
+  "results": [
+    {"k": 3, "bound": "10^22", "count": 98566055, "consecutive_pairs": 0, "min_gap": 3},
+    {"k": 4, "bound": "10^24", "count": 8684365, "consecutive_pairs": 0, "min_gap": 13},
+    {"k": 5, "bound": "10^30", "count": 15739125, "consecutive_pairs": 0, "min_gap": 13}
+  ],
+  "counts_3full": {
+    "10^6": 307, "10^9": 3721, "10^12": 41136,
+    "10^15": 434572, "10^18": 4480253, "10^19": 9718457, "10^22": 98566055
   },
-  "consecutive_pairs": 0,
-  "gaps_below_3": 0,
-  "min_gap": 3,
-  "min_gap_pair": [125, 128],
-  "gaps_le_6": [[27, 32, 5], [125, 128, 3]],
-  "max_gap_1e19": 13924557219427,
-  "median_gap_1e19": 399000000000,
-  "runtime": {"1e19": "13 s, <1 GB", "1e22": "173 s, ~3.5 GB"},
+  "small_gaps_3full_1e22": [[1,8,7],[8,16,8],[16,27,11],[27,32,5],[125,128,3],[2187,2197,10]],
+  "min_gap_pair_4_5_full": [243, 256],
+  "gap_stats_3full_1e19": {"median": 399000000000, "max": 13924557219427},
+  "cross_check_2e6": {"k3": [395,395,0], "k4": [147,147,0], "k5": [77,77,0]},
   "status": "computational verification only; does not resolve the problem; no priority claimed",
   "related": {
-    "oeis_mixed_case": "A060355: n 2-full and n+1 3-full, known solutions 8/9 and 12167/12168, no others below 10^22",
+    "oeis_mixed_case": "A060355: known 8/9 and 12167/12168, no others below 10^22",
     "reference_page": "https://www.erdosproblems.com/366"
   }
 }
