@@ -245,5 +245,44 @@
     "mean_gap": "0.644 * x^(2/3) = 3/c3 * x^(2/3)",
     "max_over_mean_1e24": 4.66,
     "max_over_mean_1e26": 4.66
+  },
+  "ck_table": {
+    "2": 2.173238,
+    "3": 4.658616,
+    "4": 9.663873,
+    "5": 19.419442,
+    "6": 37.945571,
+    "7": 72.369456,
+    "8": 135.149791
+  },
+  "ck_note": "Euler product over p<1e8 with tail extrapolation; k=2 reproduces zeta(3/2)/zeta(3) to 7e-6; accuracy degrades slowly with k",
+  "second_order": {
+    "k2_exact": {
+      "formula": "N_2(x) = zeta(3/2)/zeta(3) x^(1/2) + (zeta(2/3)/zeta(2)) x^(1/3)",
+      "coefficient": -1.4879507,
+      "measured": {
+        "1e12": 1.4847,
+        "1e13": 1.4852,
+        "1e14": 1.4839,
+        "1e15": 1.4826
+      },
+      "agreement": "0.3%"
+    },
+    "k3_measured": {
+      "formula": "N_3(x) = c3 x^(1/3) - 5.70 x^(1/4)",
+      "coefficient": -5.7,
+      "measured": {
+        "1e12": 5.45,
+        "1e15": 5.56,
+        "1e18": 5.64,
+        "1e20": 5.67,
+        "1e22": 5.695,
+        "1e23": 5.7,
+        "1e24": 5.702,
+        "1e26": 5.693
+      },
+      "no_zeta_ratio": "F_3(2)=1.0224866 vs zeta(4)zeta(6)/zeta(12)=1.1008232"
+    },
+    "k4_status": "unresolved: effective exponent ~1/20.8, coefficient drifts 15..16"
   }
 }
